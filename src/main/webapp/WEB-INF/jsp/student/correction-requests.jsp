@@ -2,6 +2,7 @@
 <%@ page contentType="text/html; charset=UTF-8"
          pageEncoding="UTF-8" %>
 
+<%-- Page title: Correction Requests --%>
 <%@ include file="../common/header.jsp" %>
 <%@ include file="../common/sidebar.jsp" %>
 
@@ -48,8 +49,7 @@
 
             <div class="dashboard-panel">
 
-                <form id="correctionRequestForm"
-                      class="correction-form">
+                <div id="correctionRequestForm" class="correction-form" role="group" aria-labelledby="newRequestHeading">
 
                     <div class="form-group">
                         <label for="correctionType">
@@ -57,7 +57,6 @@
                         </label>
 
                         <select id="correctionType"
-                                name="correctionType"
                                 required>
                             <option value="">
                                 Select correction type
@@ -79,7 +78,6 @@
                         <input
                             type="text"
                             id="subjectName"
-                            name="subjectName"
                             placeholder="Enter subject name"
                             maxlength="100"
                             required>
@@ -92,7 +90,6 @@
 
                         <textarea
                             id="requestDescription"
-                            name="requestDescription"
                             rows="5"
                             minlength="10"
                             maxlength="1000"
@@ -106,17 +103,15 @@
                         until backend integration is complete.
                     </p>
 
-                    <button type="submit"
-                            class="form-submit-btn">
-                        Submit Request
-                    </button>
+                    <button type="button" id="validateCorrectionRequest" class="form-submit-btn" disabled>Validate Request</button>
 
+                    <noscript><p class="form-note">JavaScript is required to validate your request.</p></noscript>
                     <p id="correctionFormMessage"
                        class="form-message"
                        role="status"
                        aria-live="polite"></p>
 
-                </form>
+                </div>
 
             </div>
         </section>

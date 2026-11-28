@@ -492,7 +492,7 @@ body.dark-mode .topbar {
 .correction-form label {
     font-size: 14px;
     font-weight: 600;
-    color: var(--text-primary, #1f2937);
+    color: var(--text);
 }
 
 .correction-form input,
@@ -524,7 +524,7 @@ body.dark-mode .topbar {
 
 .correction-form .form-note {
     font-size: 13px;
-    color: var(--text-secondary, #64748b);
+    color: var(--muted);
     line-height: 1.6;
 }
 
@@ -591,3 +591,14 @@ body.dark-mode .correction-form .form-message {
         align-self: stretch;
     }
 }
+
+/* Handover accessibility improvements */
+.form-submit-btn:disabled { opacity: .55; cursor: not-allowed; }
+.sidebar a:focus-visible, button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.sidebar a.nav-item { cursor: pointer; }
+.nav-item[aria-disabled="true"] { opacity: .75; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+.schedule-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.timetable-table caption { text-align:left; padding:.75rem; color:var(--text); }
+@media(max-width:640px){ .schedule-grid { grid-template-columns:1fr; } }

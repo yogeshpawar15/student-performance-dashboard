@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
     <title>Correction Requests | SPD Portal</title>
 
     <link rel="stylesheet"
@@ -23,16 +24,13 @@
             <p>Student Performance Dashboard</p>
         </div>
 
-        <nav aria-label="Main navigation">
-            <span class="sidebar-section">NAVIGATION</span>
-
-            <!-- Backend navigation routes pending -->
-            <span class="nav-item">Dashboard</span>
-            <span class="nav-item">Students</span>
-            <span class="nav-item">Teachers</span>
-            <span class="nav-item">Timetable</span>
-            <span class="nav-item">Reports</span>
-        </nav>
+        <nav aria-label="Main navigation"><span class="sidebar-section">STUDENT NAVIGATION</span>
+<a class="nav-item" href="student.html">Dashboard</a>
+<a class="nav-item" href="timetable.html">Timetable</a>
+<a class="nav-item" href="attendance.html">Attendance</a>
+<a class="nav-item" href="reports.html">Reports</a>
+<a class="nav-item active" href="correction-requests.html" aria-current="page">Correction Requests</a>
+</nav>
     </aside>
 
     <div class="main-content">
@@ -79,30 +77,37 @@
 
                 <div class="dashboard-panel">
 
-                    <form id="correctionRequestForm"
-                          class="correction-form">
+                    <!-- Validation-only container -->
+                    <div id="correctionRequestForm" class="correction-form" role="group" aria-labelledby="newRequestHeading">
 
+                        <!-- Correction Type -->
                         <div class="form-group">
+
                             <label for="correctionType">
                                 Correction Type
                             </label>
 
                             <select id="correctionType"
-                                    name="correctionType"
                                     required>
+
                                 <option value="">
                                     Select correction type
                                 </option>
+
                                 <option value="attendance">
                                     Attendance
                                 </option>
+
                                 <option value="marks">
                                     Marks
                                 </option>
+
                             </select>
                         </div>
 
+                        <!-- Subject -->
                         <div class="form-group">
+
                             <label for="subjectName">
                                 Subject
                             </label>
@@ -110,44 +115,50 @@
                             <input
                                 type="text"
                                 id="subjectName"
-                                name="subjectName"
                                 placeholder="Enter subject name"
                                 maxlength="100"
                                 required>
+
                         </div>
 
+                        <!-- Description -->
                         <div class="form-group">
+
                             <label for="requestDescription">
                                 Description
                             </label>
 
                             <textarea
                                 id="requestDescription"
-                                name="requestDescription"
                                 rows="5"
                                 minlength="10"
                                 maxlength="1000"
                                 placeholder="Explain the correction needed"
                                 required></textarea>
+
                         </div>
 
+                        <!-- Backend Integration Notice -->
                         <p class="form-note">
                             Please provide accurate details.
                             Your request cannot be submitted
                             until backend integration is complete.
                         </p>
 
-                        <button type="submit"
-                                class="form-submit-btn">
-                            Submit Request
-                        </button>
+                        <!-- Validation Button -->
+                        <button type="button" id="validateCorrectionRequest" class="form-submit-btn" disabled>Validate Request</button>
 
-                        <p id="correctionFormMessage"
+                        <!-- JavaScript Disabled Message -->
+
+
+                        <!-- Validation Message -->
+                        <noscript><p class="form-note">JavaScript is required to validate your request.</p></noscript>
+                    <p id="correctionFormMessage"
                            class="form-message"
                            role="status"
                            aria-live="polite"></p>
 
-                    </form>
+                    </div>
 
                 </div>
             </section>
@@ -162,16 +173,19 @@
                 </h2>
 
                 <div class="dashboard-panel">
+
                     <div class="empty-state">
                         <p>
                             No correction request history
                             is available yet.
                         </p>
+
                         <p>
                             Request history and approval status
                             will appear after backend integration.
                         </p>
                     </div>
+
                 </div>
             </section>
 
