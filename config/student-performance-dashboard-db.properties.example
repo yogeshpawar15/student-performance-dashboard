@@ -1,0 +1,5 @@
+# Copy this file to CATALINA_BASE/conf/student-performance-dashboard-db.properties
+# and replace CHANGE_ME with your MySQL password.
+db.url=jdbc:mysql://localhost:3306/student_performance_dashboard?useSSL=false&serverTimezone=UTC
+db.username=spd_app
+db.password=CHANGE_ME

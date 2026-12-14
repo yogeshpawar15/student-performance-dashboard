@@ -22,3 +22,22 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Maven build files
+target/
+distribution/
+*.class
+*.war
+*.jar
+*.zip
+
+# Database credentials
+src/main/resources/db.properties
+config/db.properties
+config/student-performance-dashboard-db.properties
+
+# Local environment
+.env
+.idea/
+.vscode/
+*.log

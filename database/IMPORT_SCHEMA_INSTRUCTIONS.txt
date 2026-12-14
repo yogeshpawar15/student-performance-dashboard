@@ -1,0 +1,4 @@
+Open MySQL Workbench, connect to your local MySQL server, open schema.sql, and execute it.
+The script creates the student_performance_dashboard database and all 15 project tables.
+Run the script using a database administrator account. Configure the application with a
+separate MySQL account that has privileges only on student_performance_dashboard.
