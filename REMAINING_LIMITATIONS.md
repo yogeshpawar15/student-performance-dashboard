@@ -1,0 +1,8 @@
+# Remaining limitations
+
+- Tested in an isolated Linux environment. Windows paths, an existing institutional database, external service installation and production HTTPS have not been tested. Back up data and rehearse on a restored copy.
+- Profile changes require separate admin verification and save before approval. The decision does not automatically rewrite a free-text request. Existing schema has no immutable before-value snapshot. Review history shows the current academic value.
+- Each marks row is saved separately. If a batch is interrupted, reload and verify saved rows before publishing. Schedule locking covers application DAO writes on the same MySQL server. Direct external SQL changes do not use that lock.
+- No class status column, room registry or official passing policy exists. Room conflicts use trimmed room labels. Reports use adjustable review thresholds. Upcoming lecture dates use the browser clock and timetable effective dates. Term-wide attendance can count sessions before a late enrollment.
+- Reports load the authorized result set for filtering in the browser. Large institute load, exhaustive concurrent workflows, account lockout policies, independent penetration testing, all browser sizes and offline backups were outside the verified test coverage. Database access uses individual JDBC connections. Review deployment security before using real student data.
+- The existing MVC code uses maps for many academic response records, with business rules divided between services and DAOs. Optional QR attendance, predictive analytics and self-service password recovery are excluded.
