@@ -65,27 +65,87 @@ public class AdminDashboardDAO {
     return result;
   }
 
-  public java.util.List<String> getRecentActivities() throws SQLException {
-    // Creation events only; this is not a complete audit log.
-    String sql =
-        "SELECT event_name, event_time FROM (SELECT 'Student created' AS event_name, created_at AS"
-            + " event_time FROM students UNION ALL SELECT 'Teacher created', created_at FROM"
-            + " teachers UNION ALL SELECT 'Class created', created_at FROM classes UNION ALL SELECT"
-            + " 'Subject created', created_at FROM subjects UNION ALL SELECT 'Academic term"
-            + " created', created_at FROM academic_terms UNION ALL SELECT 'Student enrolled',"
-            + " created_at FROM enrollments UNION ALL SELECT 'Class subject mapped', created_at"
-            + " FROM class_subjects UNION ALL SELECT 'Teacher assigned', assigned_at FROM"
-            + " teacher_assignments UNION ALL SELECT 'Attendance session created', created_at FROM"
-            + " attendance_sessions UNION ALL SELECT 'Assessment created', created_at FROM"
-            + " assessments UNION ALL SELECT 'Timetable entry created', created_at FROM"
-            + " timetable_entries UNION ALL SELECT 'Correction request submitted', submitted_at"
-            + " FROM correction_requests) events WHERE event_time IS NOT NULL ORDER BY event_time"
-            + " DESC, event_name LIMIT 8";
-    java.util.List<String> result = new java.util.ArrayList<>();
-    try (Connection c = DBConnection.getConnection();
-        PreparedStatement ps = c.prepareStatement(sql);
-        ResultSet rs = ps.executeQuery()) {
-      while (rs.next()) result.add(rs.getString(1) + " — " + rs.getString(2));
+  public record Activity(String category, String title, String detail, String date) {}
+  public record Metric(String label, double percent, long entries) {}
+
+  public java.util.List<Metric> breakdown(boolean attendance) throws SQLException {
+    String sql = attendance ? """
+        SELECT c.class_name, 100*AVG(IF(ar.attendance_status IN ('PRESENT','LATE'),1,0)), COUNT(*)
+        FROM enrollments e JOIN classes c USING(class_id)
+        JOIN academic_terms t USING(academic_term_id)
+        JOIN class_subjects cs ON cs.class_id=e.class_id AND cs.academic_term_id=e.academic_term_id
+        JOIN attendance_sessions ses ON ses.class_subject_id=cs.class_subject_id
+          AND ses.session_date BETWEEN t.start_date AND t.end_date
+        LEFT JOIN attendance_records ar ON ar.attendance_session_id=ses.attendance_session_id
+          AND ar.enrollment_id=e.enrollment_id
+        GROUP BY c.class_id,c.class_name ORDER BY c.class_name
+        """ : """
+        SELECT s.subject_name, AVG(100*m.marks_obtained/a.max_marks), COUNT(*)
+        FROM assessment_marks m JOIN assessments a USING(assessment_id)
+        JOIN class_subjects cs USING(class_subject_id) JOIN subjects s USING(subject_id)
+        JOIN enrollments e ON e.enrollment_id=m.enrollment_id AND e.class_id=cs.class_id
+          AND e.academic_term_id=cs.academic_term_id
+        WHERE a.status='PUBLISHED' AND m.marks_obtained IS NOT NULL AND a.max_marks>0
+        GROUP BY s.subject_id,s.subject_name ORDER BY 2 DESC,s.subject_name
+        """;
+    var result = new java.util.ArrayList<Metric>();
+    try (var c = DBConnection.getConnection(); var ps = c.prepareStatement(sql);
+        var rs = ps.executeQuery()) {
+      while (rs.next()) result.add(new Metric(rs.getString(1),rs.getDouble(2),rs.getLong(3)));
+    }
+    return result;
+  }
+
+  // Activity dates come from the underlying records. Resolve display names at read time.
+  public java.util.List<Activity> activities(int page) throws SQLException {
+    String sql = """
+        WITH courses AS (
+          SELECT cs.class_subject_id, CONCAT(s.subject_name,' · ',c.class_name) course
+          FROM class_subjects cs JOIN subjects s USING(subject_id) JOIN classes c USING(class_id)
+        ), learners AS (
+          SELECT e.enrollment_id, CONCAT(u.full_name,' · ',c.class_name) learner
+          FROM enrollments e JOIN students s USING(student_id) JOIN users u USING(user_id)
+          JOIN classes c ON c.class_id=e.class_id
+        ), events AS (
+          SELECT 'people' category,'Student added' title,u.full_name detail,s.created_at stamp,s.student_id ref
+            FROM students s JOIN users u USING(user_id)
+          UNION ALL SELECT 'people','Teacher added',u.full_name,t.created_at,t.teacher_id
+            FROM teachers t JOIN users u USING(user_id)
+          UNION ALL SELECT 'book','Class created',class_name,created_at,class_id FROM classes
+          UNION ALL SELECT 'book','Subject created',subject_name,created_at,subject_id FROM subjects
+          UNION ALL SELECT 'calendar','Academic term created',term_name,created_at,academic_term_id FROM academic_terms
+          UNION ALL SELECT 'people','Student enrolled',learner,e.created_at,e.enrollment_id
+            FROM enrollments e JOIN learners USING(enrollment_id)
+          UNION ALL SELECT 'book','Subject linked to class',course,cs.created_at,cs.class_subject_id
+            FROM class_subjects cs JOIN courses USING(class_subject_id)
+          UNION ALL SELECT 'people','Teacher assigned',CONCAT(u.full_name,' · ',course),a.assigned_at,a.teacher_assignment_id
+            FROM teacher_assignments a JOIN courses USING(class_subject_id)
+            JOIN teachers t USING(teacher_id) JOIN users u USING(user_id)
+          UNION ALL SELECT 'calendar','Attendance session created',course,a.created_at,a.attendance_session_id
+            FROM attendance_sessions a JOIN courses USING(class_subject_id)
+          UNION ALL SELECT 'book','Assessment created',CONCAT(a.assessment_name,' · ',course),a.created_at,a.assessment_id
+            FROM assessments a JOIN courses USING(class_subject_id)
+          UNION ALL SELECT 'calendar','Timetable entry created',course,t.created_at,t.timetable_entry_id
+            FROM timetable_entries t JOIN courses USING(class_subject_id)
+          UNION ALL SELECT 'request',CONCAT(UPPER(LEFT(r.request_type,1)),LOWER(SUBSTRING(r.request_type,2)),' correction requested'),
+            learner,r.submitted_at,r.correction_request_id FROM correction_requests r JOIN learners USING(enrollment_id)
+          UNION ALL SELECT IF(r.status='APPROVED','approved','rejected'),
+            CONCAT(UPPER(LEFT(r.request_type,1)),LOWER(SUBSTRING(r.request_type,2)),' correction ',LOWER(r.status)),
+            learner,r.reviewed_at,r.correction_request_id FROM correction_requests r JOIN learners USING(enrollment_id)
+            WHERE r.status IN ('APPROVED','REJECTED')
+        )
+        SELECT category,title,detail,stamp FROM events WHERE stamp IS NOT NULL
+        ORDER BY stamp DESC,title,ref DESC LIMIT ? OFFSET ?
+        """;
+    var result = new java.util.ArrayList<Activity>();
+    var format = java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy, hh:mm a",java.util.Locale.ENGLISH);
+    try (var c = DBConnection.getConnection(); var ps = c.prepareStatement(sql)) {
+      ps.setInt(1,page==0 ? 6 : 21);
+      ps.setLong(2,Math.max(0L,page-1L)*20);
+      try (var rs = ps.executeQuery()) {
+        while (rs.next()) result.add(new Activity(rs.getString(1),rs.getString(2),rs.getString(3),
+            rs.getObject(4,java.time.LocalDateTime.class).format(format)));
+      }
     }
     return result;
   }

@@ -37,7 +37,13 @@ public class AdminDashboardServlet extends HttpServlet {
       request.setAttribute("totalSubjects", statistics.get("totalSubjects"));
 
       request.setAttribute("attendanceOverview", dashboardDAO.getAttendanceOverview());
-      request.setAttribute("recentActivities", dashboardDAO.getRecentActivities());
+      int activityPage = 0;
+      String page = request.getParameter("activities");
+      if (page != null && page.matches("[1-9][0-9]{0,8}")) activityPage = Integer.parseInt(page);
+      request.setAttribute("activityPage",activityPage);
+      request.setAttribute("recentActivities",dashboardDAO.activities(activityPage));
+      request.setAttribute("subjectMetrics",dashboardDAO.breakdown(false));
+      request.setAttribute("classMetrics",dashboardDAO.breakdown(true));
       request.getRequestDispatcher("/WEB-INF/jsp/admin/dashboard.jsp").forward(request, response);
 
     } catch (SQLException e) {
