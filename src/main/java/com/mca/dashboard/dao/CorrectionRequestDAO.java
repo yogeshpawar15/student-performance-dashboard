@@ -212,6 +212,20 @@ public class CorrectionRequestDAO {
           throw new SQLException(
               "Only teachers and administrators may review correction requests.");
         }
+        // Lock and snapshot the actual value before applying the decision.
+        String previous = null;
+        if ("ATTENDANCE".equals(type) || "MARKS".equals(type)) {
+          String lookup = "ATTENDANCE".equals(type)
+              ? "SELECT attendance_status FROM attendance_records WHERE attendance_record_id=?"
+              : "SELECT marks_obtained FROM assessment_marks WHERE assessment_mark_id=?";
+          try (PreparedStatement ps = c.prepareStatement(lookup + " AND enrollment_id=? FOR UPDATE")) {
+            ps.setLong(1, relatedId);
+            ps.setLong(2, enrollmentId);
+            try (ResultSet rs = ps.executeQuery()) {
+              if (rs.next()) previous = rs.getString(1);
+            }
+          }
+        }
         if (approve) {
           if ("ATTENDANCE".equals(type)) {
             if (!validAttendance(value))
@@ -254,12 +268,13 @@ public class CorrectionRequestDAO {
         try (PreparedStatement ps =
             c.prepareStatement(
                 "UPDATE correction_requests SET"
-                    + " status=?,reviewed_by=?,reviewed_at=CURRENT_TIMESTAMP,reviewer_comment=?"
+                    + " status=?,reviewed_by=?,reviewed_at=CURRENT_TIMESTAMP,reviewer_comment=?,previous_value=?"
                     + " WHERE correction_request_id=? AND status='PENDING'")) {
           ps.setString(1, approve ? "APPROVED" : "REJECTED");
           ps.setLong(2, reviewerUserId);
           ps.setString(3, comment);
-          ps.setLong(4, requestId);
+          ps.setString(4, previous);
+          ps.setLong(5, requestId);
           if (ps.executeUpdate() != 1)
             throw new SQLException("Request status could not be updated.");
         }
@@ -278,7 +293,7 @@ public class CorrectionRequestDAO {
   public List<Map<String, Object>> listForStudent(long studentUserId) throws SQLException {
     String sql =
         "SELECT"
-            + " cr.correction_request_id,cr.enrollment_id,cr.request_type,cr.related_record_id,cr.requested_value,cr.reason,cr.status,cr.submitted_at,cr.reviewed_at,cr.reviewer_comment"
+            + " cr.correction_request_id,cr.enrollment_id,cr.request_type,cr.related_record_id,cr.requested_value,cr.previous_value,cr.reason,cr.status,cr.submitted_at,cr.reviewed_at,cr.reviewer_comment"
             + " FROM correction_requests cr JOIN enrollments e ON e.enrollment_id=cr.enrollment_id"
             + " JOIN students st ON st.student_id=e.student_id WHERE st.user_id=? ORDER BY"
             + " cr.submitted_at DESC,cr.correction_request_id DESC";
@@ -306,7 +321,7 @@ public class CorrectionRequestDAO {
     String sql;
     String select =
         "SELECT DISTINCT"
-            + " cr.correction_request_id,cr.enrollment_id,cr.request_type,cr.related_record_id,cr.requested_value,cr.reason,cr.status,cr.submitted_at,cr.reviewed_at,e.student_id,e.roll_number,u.full_name"
+            + " cr.correction_request_id,cr.enrollment_id,cr.request_type,cr.related_record_id,cr.requested_value,cr.previous_value,cr.reason,cr.status,cr.submitted_at,cr.reviewed_at,e.student_id,e.roll_number,u.full_name"
             + " student_name,c.class_name,t.term_name,sub.subject_code,sub.subject_name,CASE WHEN"
             + " cr.request_type='ATTENDANCE' THEN ar.attendance_status WHEN cr.request_type='MARKS'"
             + " THEN am.marks_obtained ELSE NULL END current_value,cr.reviewer_comment FROM"

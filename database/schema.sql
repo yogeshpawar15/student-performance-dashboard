@@ -341,6 +341,7 @@ CREATE TABLE IF NOT EXISTS correction_requests (
     request_type ENUM('ATTENDANCE','MARKS','PROFILE') NOT NULL,
     related_record_id BIGINT,
     requested_value VARCHAR(500),
+    previous_value VARCHAR(64) NULL,
     reason VARCHAR(1000) NOT NULL,
     status ENUM('PENDING','APPROVED','REJECTED') NOT NULL DEFAULT 'PENDING',
     submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

@@ -22,12 +22,12 @@
 
         <h2>Correction Requests</h2>
 
-        <button id="themeToggle" type="button">
+        <div class="topbar-actions"><button id="themeToggle" type="button">
             Toggle Theme
-        </button>
+        </button><form action="${pageContext.request.contextPath}/logout" method="post"><input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}"><button type="submit">Logout</button></form></div>
     </header>
 
-    <main class="content">
+    <main class="content" id="studentCorrectionPage" data-api="${pageContext.request.contextPath}/student/api/correction-requests" data-base="${pageContext.request.contextPath}">
 
         <!-- Welcome Section -->
         <section class="dashboard-welcome">
@@ -49,74 +49,14 @@
 
             <div class="dashboard-panel">
 
-                <div id="correctionRequestForm" class="correction-form" role="group" aria-labelledby="newRequestHeading">
-
-                    <div class="form-group">
-                        <label for="correctionType">
-                            Correction Type
-                        </label>
-
-                        <select id="correctionType"
-                                required>
-                            <option value="">
-                                Select correction type
-                            </option>
-                            <option value="attendance">
-                                Attendance
-                            </option>
-                            <option value="marks">
-                                Marks
-                            </option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subjectName">
-                            Subject
-                        </label>
-
-                        <input
-                            type="text"
-                            id="subjectName"
-                            placeholder="Enter subject name"
-                            maxlength="100"
-                            required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="requestDescription">
-                            Description
-                        </label>
-
-                        <textarea
-                            id="requestDescription"
-                            rows="5"
-                            minlength="10"
-                            maxlength="1000"
-                            placeholder="Explain the correction needed"
-                            required></textarea>
-                    </div>
-
-                    <p class="form-note">
-                        Please provide accurate details.
-                        Your request cannot be submitted
-                        until backend integration is complete.
-                    </p>
-
-                    <button type="button" id="validateCorrectionRequest" class="form-submit-btn" disabled>Validate Request</button>
-
-                    <noscript><p class="form-note">JavaScript is required to validate your request.</p></noscript>
-                    <p id="correctionFormMessage"
-                       class="form-message"
-                       role="status"
-                       aria-live="polite"></p>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Request History -->
+                <form id="correctionRequestForm" class="correction-form"><input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
+<div class="form-group"><label for="enrollment">Enrollment</label><select id="enrollment" name="enrollmentId" required></select></div>
+<div class="form-group"><label for="correctionType">Type</label><select id="correctionType" name="type" required><option value="PROFILE">Profile</option><option value="ATTENDANCE">Attendance</option><option value="MARKS">Marks</option></select></div>
+<div class="form-group" id="recordGroup" hidden><label for="record">Record</label><select id="record" name="relatedRecordId"></select></div>
+<div class="form-group"><label for="requestedValue">Requested value</label><input id="requestedValue" name="requestedValue" maxlength="500" required></div>
+<div class="form-group"><label for="reason">Reason</label><textarea id="reason" name="reason" maxlength="1000" required></textarea></div>
+<button class="form-submit-btn" type="submit" disabled>Submit request</button><p id="correctionFormMessage" role="status"></p></form></div></section>
+<!-- Request History -->
         <section class="dashboard-section"
                  aria-labelledby="requestHistoryHeading">
 
@@ -127,7 +67,7 @@
 
             <div class="dashboard-panel">
 
-                <div class="empty-state">
+                <div class="empty-state" id="correctionHistory" role="status">
                     <p>
                         No correction request history
                         is available yet.
@@ -140,5 +80,6 @@
 
             </div>
         </section>
+<script src="${pageContext.request.contextPath}/assets/js/request-display.js"></script>
 <script src="${pageContext.request.contextPath}/assets/js/correction-requests.js"></script>
 <%@ include file="../common/footer.jsp" %>

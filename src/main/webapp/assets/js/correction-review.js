@@ -33,28 +33,24 @@ document.addEventListener("DOMContentLoaded", () => {
       for (const item of data) {
         const tr = rows.insertRow();
         tr.dataset.status = item.status;
-        cell(
-          tr,
-          `${item.student_name} / ${item.class_name} / ${item.term_name}`,
-        );
-        cell(
-          tr,
-          `#${item.correction_request_id} ${item.request_type} (record ${item.related_record_id ?? "—"})`,
-        );
+        const ui = requestDisplay;
+        const student = cell(tr, item.student_name);
+        ui.line(student, item.class_name + " · " + item.term_name);
+        const ref = cell(tr, "");
+        ui.line(ref, ui.id(item.correction_request_id), "id");
+        ref.append(ui.label(item.request_type));
+        ui.line(ref, item.subject_name);
         cell(tr, item.reason);
-        cell(
-          tr,
-          `${item.subject_name ?? "Profile"}: ${item.current_value ?? "—"} → ${item.requested_value ?? "—"}`,
-        );
+        const pending = item.status === "PENDING";
+        const before = cell(tr, item.request_type === "PROFILE" ? "—" :
+          ui.value(item, pending ? item.current_value : item.previous_value));
+        if (item.request_type !== "PROFILE") ui.line(before, pending ? "Current" : "Before review");
+        cell(tr, ui.value(item,item.requested_value));
         const td = cell(tr, "");
-        if (item.status !== "PENDING") {
-          td.textContent = [
-            item.status,
-            item.reviewed_at,
-            item.reviewer_comment,
-          ]
-            .filter(Boolean)
-            .join(" · ");
+        ui.badge(td,item.status);
+        ui.line(td,ui.date(pending ? item.submitted_at : item.reviewed_at));
+        if (!pending) {
+          ui.line(td,item.reviewer_comment);
           continue;
         }
         if (item.request_type === "PROFILE") {
@@ -73,11 +69,11 @@ document.addEventListener("DOMContentLoaded", () => {
         for (const decision of ["APPROVE", "REJECT"]) {
           const b = document.createElement("button");
           b.type = "button";
-          b.textContent = decision;
+          b.textContent = ui.label(decision);
           buttons.push(b);
           td.append(b);
           b.onclick = async () => {
-            if (!confirm(`${decision} request #${item.correction_request_id}?`))
+            if (!confirm(`${ui.label(decision)} ${ui.id(item.correction_request_id)}?`))
               return;
             buttons.forEach((x) => (x.disabled = true));
             refresh.disabled = true;
@@ -92,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }),
               });
               await load();
-              status.textContent = `Request ${result.status}. ${status.textContent}`;
+              status.textContent = `${ui.id(item.correction_request_id)} ${result.status.toLowerCase()}. ${status.textContent}`;
             } catch (e) {
               status.textContent =
                 "Review could not be confirmed. Refresh the queue before retrying.";
@@ -103,9 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
       filter();
-      status.textContent = data.length
-        ? `${data.length} request(s).`
-        : "No requests.";
     } catch (e) {
       status.textContent = "Unable to load queue. Refresh or sign in again.";
     } finally {
@@ -115,11 +108,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const pick = document.createElement("select");
   pick.setAttribute("aria-label", "Request status");
   for (const v of ["", "PENDING", "APPROVED", "REJECTED"])
-    pick.add(new Option(v || "All statuses", v));
+    pick.add(new Option(v ? requestDisplay.label(v) : "All statuses", v));
   refresh.after(pick);
   function filter() {
     for (const row of rows.rows)
       row.hidden = !!pick.value && row.dataset.status !== pick.value;
+    const count = rows.querySelectorAll("tr:not([hidden])").length;
+    status.textContent = count + (count === 1 ? " request" : " requests");
   }
   pick.onchange = filter;
   refresh.onclick = load;
