@@ -21,3 +21,15 @@ document.addEventListener("DOMContentLoaded", () => {
       ? "text"
       : "password");
 });
+
+const appearance = document.getElementById("appearance");
+function setAppearance(dark) {
+  document.body.classList.toggle("dark-mode",dark);
+  appearance.textContent = dark ? "Light mode" : "Dark mode";
+}
+try { setAppearance(localStorage.getItem("spd-theme")==="dark"); } catch { setAppearance(false); }
+appearance.onclick=()=>{
+  const dark=!document.body.classList.contains("dark-mode");
+  setAppearance(dark);
+  try { localStorage.setItem("spd-theme",dark?"dark":"light"); } catch {}
+};

@@ -11,6 +11,7 @@
 
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/assets/css/style.css">
+<link rel="icon" href="${pageContext.request.contextPath}/assets/images/mark.svg"><link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/campus.css">
 </head>
 <body>
 

@@ -2,7 +2,7 @@
         </main>
 
         <footer class="footer">
-            <p>Student Performance Dashboard © 2026</p>
+            <p>Student Performance Dashboard &copy; 2026</p>
         </footer>
 
     </div>
