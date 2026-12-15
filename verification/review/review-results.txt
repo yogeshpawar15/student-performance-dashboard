@@ -1,0 +1,211 @@
+VERSION()
+8.0.46
+Created two missing attendance tables and reapplied migration successfully.
+Tables_in_student_performance_dashboard
+academic_terms
+assessment_marks
+assessments
+attendance_records
+attendance_sessions
+class_subjects
+classes
+correction_requests
+enrollments
+students
+subjects
+teacher_assignments
+teachers
+timetable_entries
+users
+Maven WAR
+PASS admin/api/classes 401
+PASS login 200
+PASS login 200
+PASS login 200
+PASS login 200
+PASS login 200
+PASS login 200
+PASS login 200
+PASS login 200
+PASS login 200
+PASS login 200
+PASS admin/dashboard 200
+PASS admin/progress 200
+PASS admin/settings 200
+PASS admin/api/progress 200
+PASS admin/api/progress?view=attendance 200
+PASS teacher/dashboard 200
+PASS teacher/progress 200
+PASS teacher/settings 200
+PASS teacher/api/progress 200
+PASS teacher/api/progress?view=attendance 200
+PASS student/dashboard 200
+PASS student/progress 200
+PASS student/settings 200
+PASS student/api/progress 200
+PASS student/api/progress?view=attendance 200
+PASS admin/api/classes 403
+PASS admin/api/students 400
+PASS admin/update/terms 409
+PASS teacher/api/timetable 403
+PASS admin/api/students 200
+PASS admin/api/teachers 200
+PASS admin/api/classes 200
+PASS admin/api/subjects 200
+PASS admin/api/terms 200
+PASS admin/api/enrollments 200
+PASS admin/api/class-subjects 200
+PASS admin/api/teacher-assignments 200
+PASS admin/api/timetable 200
+PASS student/api/profile 200
+PASS student/api/terms 200
+PASS student/api/enrollments 200
+PASS student/api/reports/attendance?termId=1 200
+PASS student/api/reports/attendance/history?termId=1 200
+PASS student/api/reports/attendance/subjects?termId=1 200
+PASS student/api/reports/marks?termId=1 200
+PASS student/api/timetable?termId=1 200
+PASS student/api/reports/marks?termId=999 404
+PASS admin/update/timetable 200
+PASS teacher/update/timetable 200
+PASS admin/api/timetable 409
+PASS admin/update/timetable 400
+PASS admin/update/timetable 400
+PASS admin/update/timetable 404
+PASS teacher/api/timetable 201
+PASS admin/api/timetable 201
+PASS admin/api/timetable 409
+PASS teacher/api/attendance-sessions 201
+PASS teacher/api/attendance-sessions 409
+PASS teacher/api/attendance-sessions 400
+PASS teacher/api/attendance-sessions 403
+PASS teacher/update/attendance 200
+PASS teacher/api/attendance-history?classSubjectId=1 200
+PASS teacher/api/assessments 201
+PASS teacher/api/marks 400
+PASS teacher/api/marks 400
+PASS teacher/api/marks 201
+PASS teacher/api/marks 201
+PASS teacher/api/gradebook?assessmentId=2 200
+PASS teacher/update/assessments 400
+PASS teacher/update/assessments 200
+PASS student/api/reports/marks?termId=1 200
+PASS teacher/api/publish-assessment 201
+PASS teacher/update/assessments 409
+PASS student/api/reports/marks?termId=1 200
+PASS student/api/correction-requests 403
+PASS student/api/correction-requests 400
+PASS student/api/correction-requests 201
+PASS student/api/correction-requests 409
+PASS admin/api/correction-review 200
+PASS teacher/api/correction-review 200
+PASS teacher/api/correction-review 200
+PASS teacher/api/correction-review 409
+PASS student/api/correction-requests 201
+PASS student/api/correction-requests 409
+PASS admin/api/correction-review 200
+PASS teacher/api/correction-review 200
+PASS teacher/api/correction-review 200
+PASS teacher/api/correction-review 409
+PASS student/api/correction-requests 201
+PASS student/api/correction-requests 409
+PASS admin/api/correction-review 200
+PASS teacher/api/correction-review 403
+PASS admin/api/correction-review 200
+PASS admin/api/correction-review 409
+PASS admin/api/correction-review 200
+Snapshot 20.00 22
+Snapshot PRESENT ABSENT
+PASS student/api/progress 200
+PASS student/api/progress?view=attendance 200
+PASS admin/api/students 201
+PASS admin/api/students 200
+PASS admin/update/students 200
+PASS admin/api/students 409
+PASS admin/api/students 409
+PASS admin/api/teachers 201
+PASS admin/api/teachers 200
+PASS admin/update/teachers 200
+PASS admin/api/teachers 409
+PASS admin/api/teachers 409
+PASS admin/api/classes 201
+PASS admin/api/classes 200
+PASS admin/update/classes 200
+PASS admin/api/classes 409
+PASS admin/api/subjects 201
+PASS admin/api/subjects 200
+PASS admin/update/subjects 200
+PASS admin/api/subjects 409
+PASS admin/api/terms 201
+PASS admin/api/terms 200
+PASS admin/update/terms 200
+PASS admin/api/terms 409
+PASS admin/api/enrollments 201
+PASS admin/api/enrollments 200
+PASS admin/update/enrollments 200
+PASS admin/api/enrollments 409
+PASS admin/api/class-subjects 201
+PASS admin/api/class-subjects 200
+PASS admin/update/class-subjects 200
+PASS admin/api/class-subjects 409
+PASS admin/api/teacher-assignments 201
+PASS admin/api/teacher-assignments 200
+PASS admin/update/teacher-assignments 200
+PASS admin/api/teacher-assignments 409
+PASS admin/api/timetable 409
+PASS admin/api/timetable 201
+PASS admin/update/teacher-assignments 409
+PASS admin/update/class-subjects 409
+PASS login 200
+PASS login 200
+PASS teacher/update/timetable 403
+PASS teacher/api/progress 200
+PASS admin/update/account 200
+PASS login 200
+PASS login 200
+PASS admin/update/account 200
+PASS teacher/update/password 403
+PASS teacher/update/password 200
+PASS login 200
+PASS login 200
+PASS logout 200
+PASS logout 200
+PASS logout 200
+PASS admin/api/classes 401
+Chromium 156.0.8078.129
+PASS browser admin/dashboard
+PASS browser admin/manage/students
+PASS browser admin/manage/teachers
+PASS browser admin/manage/classes
+PASS browser admin/manage/subjects
+PASS browser admin/manage/terms
+PASS browser admin/manage/enrollments
+PASS browser admin/manage/class-subjects
+PASS browser admin/manage/teacher-assignments
+PASS browser admin/manage/timetable
+PASS browser admin/correction-review
+PASS browser admin/progress?view=attendance
+PASS browser admin/progress
+PASS browser admin/settings
+PASS mobile logout admin
+PASS browser teacher/dashboard
+PASS browser teacher/dashboard#assigned-classes
+PASS browser teacher/attendance
+PASS browser teacher/assessments
+PASS browser teacher/marks
+PASS browser teacher/timetable
+PASS browser teacher/correction-review
+PASS browser teacher/progress?view=attendance
+PASS browser teacher/progress
+PASS browser teacher/settings
+PASS mobile logout teacher
+PASS browser student/dashboard
+PASS browser student/profile
+PASS browser student/timetable
+PASS browser student/attendance
+PASS browser student/reports
+PASS browser student/correction-requests
+PASS browser student/progress?view=attendance
+PASS browser student/progress
+PASS browser student/settings
+PASS mobile logout student

@@ -1,0 +1,89 @@
+VERSION()
+8.0.46
+Created two missing attendance tables and reapplied migration successfully.
+already_installed
+1
+Maven WAR
+Chromium 156.0.8078.129
+admin Student / Class	Request ID / Type	Reason	Current Or Previous	Requested	Decision
+Demo Learner
+MCA Year 1 · Semester 1
+
+REQ-002
+Attendance
+Database Systems
+	I missed this lecture	Present
+Current
+	Absent	Pending
+15 Dec 2026, 05:00 PM
+ApproveReject
+Demo Learner
+MCA Year 1 · Semester 1
+
+REQ-001
+Attendance
+Database Systems
+	Please check the register	Not recorded
+Before review
+	Present	Approved
+15 Dec 2026, 05:00 PM
+Demo Learner
+MCA Year 1 · Semester 1
+
+REQ-002
+Attendance
+Database Systems
+	I missed this lecture	Present
+Before review
+	Absent	Approved
+15 Dec 2026, 05:00 PM
+PASS admin
+teacher Student / Class	Request ID / Type	Reason	Current Or Previous	Requested	Decision
+Demo Learner
+MCA Year 1 · Semester 1
+
+REQ-001
+Attendance
+Database Systems
+	Please check the register	Not recorded
+Before review
+	Present	Approved
+15 Dec 2026, 05:00 PM
+
+Demo Learner
+MCA Year 1 · Semester 1
+
+REQ-002
+Attendance
+Database Systems
+	I missed this lecture	Present
+Before review
+	Absent	Approved
+15 Dec 2026, 05:00 PM
+Demo Learner
+MCA Year 1 · Semester 1
+
+REQ-002
+Attendance
+Database Systems
+	I missed this lecture	Present
+Before review
+	Absent	Approved
+15 Dec 2026, 05:00 PM
+PASS teacher
+student Request ID	Type	Before Review	Requested	Reason	Status	Submitted	Comment
+
+REQ-002
+	Attendance	Present	Absent	I missed this lecture	Approved
+15 Dec 2026, 05:00 PM
+	15 Dec 2026, 05:00 PM	—
+
+REQ-001
+	Attendance	Not recorded	Present	Please check the register	Approved
+15 Dec 2026, 05:00 PM
+	15 Dec 2026, 05:00 PM	—
+REQ-002
+	Attendance	Present	Absent	I missed this lecture	Approved
+15 Dec 2026, 05:00 PM
+	15 Dec 2026, 05:00 PM	—
+PASS student
