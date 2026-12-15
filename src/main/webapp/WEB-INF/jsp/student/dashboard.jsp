@@ -21,15 +21,15 @@
 
         <h2>Student Dashboard</h2>
 
-        <button id="themeToggle" type="button">
+        <div class="topbar-actions"><button id="themeToggle" type="button">
             Toggle Theme
-        </button>
+        </button><form action="${pageContext.request.contextPath}/logout" method="post"><input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}"><button type="submit">Logout</button></form></div>
     </header>
 
-    <main class="content">
+    <main class="content" id="studentDashboard" data-api="${pageContext.request.contextPath}/student/api/dashboard">
 
         <!-- Welcome Section -->
-        <section class="dashboard-welcome">
+        <section class="dashboard-welcome campus-banner"><span class="campus-date"></span>
             <h1>Welcome, Student</h1>
             <p>
                 Track your attendance, examinations,
@@ -51,20 +51,20 @@
                         <h3>My Attendance</h3>
                         <span class="stat-icon" aria-hidden="true">📅</span>
                     </div>
-                    <div class="stat-value">Not Available</div>
+                    <div class="stat-value">—</div>
                     <div class="stat-description">
-                        Attendance data pending
+                        Loading data...
                     </div>
                 </article>
 
                 <article class="card stat-card">
                     <div class="stat-card-header">
-                        <h3>Upcoming Exams</h3>
+                        <h3>Active Enrollments</h3>
                         <span class="stat-icon" aria-hidden="true">📝</span>
                     </div>
-                    <div class="stat-value">Not Available</div>
+                    <div class="stat-value">—</div>
                     <div class="stat-description">
-                        Examination schedule pending
+                        Loading enrollments
                     </div>
                 </article>
 
@@ -73,20 +73,20 @@
                         <h3>My Results</h3>
                         <span class="stat-icon" aria-hidden="true">🏆</span>
                     </div>
-                    <div class="stat-value">Not Available</div>
+                    <div class="stat-value">—</div>
                     <div class="stat-description">
-                        Assessment results pending
+                        Loading data...
                     </div>
                 </article>
 
                 <article class="card stat-card">
                     <div class="stat-card-header">
-                        <h3>Performance</h3>
+                        <h3>Pending Corrections</h3>
                         <span class="stat-icon" aria-hidden="true">📊</span>
                     </div>
-                    <div class="stat-value">Not Available</div>
+                    <div class="stat-value">—</div>
                     <div class="stat-description">
-                        Performance summary pending
+                        Loading requests
                     </div>
                 </article>
 
@@ -104,17 +104,12 @@
             <div class="dashboard-panels">
 
                 <article class="dashboard-panel">
-                    <h3>Today's Timetable</h3>
+                    <h3>Class Timetable</h3>
                     <p>
                         View your scheduled lectures
                         and academic sessions.
                     </p>
-                    <div class="empty-state">
-                        <p>
-                            Timetable data will appear
-                            after backend integration.
-                        </p>
-                    </div>
+                    <a class="academic-link" href="${pageContext.request.contextPath}/student/timetable">View timetable <span aria-hidden="true">→</span></a>
                 </article>
 
                 <article class="dashboard-panel">
@@ -123,12 +118,7 @@
                         Review your attendance
                         and participation records.
                     </p>
-                    <div class="empty-state">
-                        <p>
-                            Attendance details
-                            are not connected yet.
-                        </p>
-                    </div>
+                    <a class="academic-link" href="${pageContext.request.contextPath}/student/attendance">View attendance <span aria-hidden="true">→</span></a>
                 </article>
 
                 <article class="dashboard-panel">
@@ -137,29 +127,21 @@
                         View your assessment scores
                         and examination results.
                     </p>
-                    <div class="empty-state">
-                        <p>
-                            Result information
-                            is not available yet.
-                        </p>
-                    </div>
+                    <a class="academic-link" href="${pageContext.request.contextPath}/student/reports">View results <span aria-hidden="true">→</span></a>
                 </article>
 
                 <article class="dashboard-panel">
-                    <h3>Performance Overview</h3>
+                    <h3>Correction Requests</h3>
                     <p>
-                        Track your academic progress
-                        and learning performance.
+                        Submit and track requests to correct academic records.
                     </p>
-                    <div class="empty-state">
-                        <p>
-                            Performance analytics
-                            integration pending.
-                        </p>
-                    </div>
+                    <a class="academic-link" href="${pageContext.request.contextPath}/student/correction-requests">View correction requests <span aria-hidden="true">→</span></a>
                 </article>
 
             </div>
         </section>
 
+<p id="studentDashboardStatus" role="status" aria-live="polite">Loading academic overview…</p>
+<script src="${pageContext.request.contextPath}/assets/js/student-dashboard.js"></script>
+<script defer src="${pageContext.request.contextPath}/assets/js/overview.js"></script>
 <%@ include file="../common/footer.jsp" %>

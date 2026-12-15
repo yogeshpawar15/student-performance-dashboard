@@ -21,12 +21,12 @@
 
         <h2>Student Timetable</h2>
 
-        <button id="themeToggle" type="button">
+        <div class="topbar-actions"><button id="themeToggle" type="button">
             Toggle Theme
-        </button>
+        </button><form action="${pageContext.request.contextPath}/logout" method="post"><input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}"><button type="submit">Logout</button></form></div>
     </header>
 
-    <main class="content">
+    <main class="content" id="academicPage" data-kind="student-timetable" data-base="${pageContext.request.contextPath}">
 
         <!-- Page Introduction -->
         <section class="dashboard-welcome">
@@ -36,6 +36,8 @@
                 subjects, teachers and classrooms.
             </p>
         </section>
+<section class="dashboard-panel"><label for="academicTerm">Academic term</label><select id="academicTerm"></select><p id="academicStatus" role="status"></p></section>
+
 
         <!-- Weekly Timetable -->
         <section class="dashboard-section"
@@ -71,8 +73,7 @@
                                         </p>
                                         <p>
                                             Your weekly schedule
-                                            will appear after
-                                            backend integration.
+                                            when records are available.
                                         </p>
                                     </div>
                                 </td>
@@ -104,8 +105,9 @@
 
             <p class="timetable-note">
                 Timetable details will be displayed
-                when academic schedule data is connected.
+                when records are available.
             </p>
         </section>
 
+<script src="${pageContext.request.contextPath}/assets/js/final-academic.js"></script>
 <%@ include file="../common/footer.jsp" %>

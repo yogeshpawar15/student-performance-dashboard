@@ -22,12 +22,12 @@
 
         <h2>Student Attendance</h2>
 
-        <button id="themeToggle" type="button">
+        <div class="topbar-actions"><button id="themeToggle" type="button">
             Toggle Theme
-        </button>
+        </button><form action="${pageContext.request.contextPath}/logout" method="post"><input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}"><button type="submit">Logout</button></form></div>
     </header>
 
-    <main class="content">
+    <main class="content" id="academicPage" data-kind="student-attendance" data-base="${pageContext.request.contextPath}">
 
         <!-- Welcome Section -->
         <section class="dashboard-welcome">
@@ -37,6 +37,8 @@
                 subject-wise records and attendance history.
             </p>
         </section>
+<section class="dashboard-panel"><label for="academicTerm">Academic term</label><select id="academicTerm"></select><p id="academicStatus" role="status"></p></section>
+
 
         <!-- Attendance Summary -->
         <section aria-labelledby="attendanceSummaryHeading">
@@ -56,7 +58,7 @@
                     </div>
                     <div class="stat-value">Not Available</div>
                     <div class="stat-description">
-                        Attendance percentage pending
+                        Loading data...
                     </div>
                 </article>
 
@@ -68,7 +70,7 @@
                     </div>
                     <div class="stat-value">Not Available</div>
                     <div class="stat-description">
-                        Attendance records pending
+                        Loading data...
                     </div>
                 </article>
 
@@ -80,7 +82,7 @@
                     </div>
                     <div class="stat-value">Not Available</div>
                     <div class="stat-description">
-                        Class schedule data pending
+                        Loading data...
                     </div>
                 </article>
 
@@ -92,7 +94,7 @@
                     </div>
                     <div class="stat-value">Not Available</div>
                     <div class="stat-description">
-                        Absence records pending
+                        Loading data...
                     </div>
                 </article>
 
@@ -133,35 +135,7 @@
                     <div class="empty-state">
                         <p>
                             Attendance history
-                            will appear after integration.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="dashboard-panel">
-                    <h3>QR Attendance Status</h3>
-                    <p>
-                        Check attendance recorded
-                        through QR-based sessions.
-                    </p>
-                    <div class="empty-state">
-                        <p>
-                            QR attendance information
-                            is not connected yet.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="dashboard-panel">
-                    <h3>Attendance Insights</h3>
-                    <p>
-                        Monitor your attendance
-                        trends and participation.
-                    </p>
-                    <div class="empty-state">
-                        <p>
-                            Attendance analytics
-                            are currently unavailable.
+                            when records are available.
                         </p>
                     </div>
                 </article>
@@ -169,4 +143,5 @@
             </div>
         </section>
 
+<script src="${pageContext.request.contextPath}/assets/js/final-academic.js"></script>
 <%@ include file="../common/footer.jsp" %>

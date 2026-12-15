@@ -21,12 +21,12 @@
 
         <h2>Student Reports</h2>
 
-        <button id="themeToggle" type="button">
+        <div class="topbar-actions"><button id="themeToggle" type="button">
             Toggle Theme
-        </button>
+        </button><form action="${pageContext.request.contextPath}/logout" method="post"><input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}"><button type="submit">Logout</button></form></div>
     </header>
 
-    <main class="content">
+    <main class="content" id="academicPage" data-kind="student-reports" data-base="${pageContext.request.contextPath}">
 
         <!-- Welcome Section -->
         <section class="dashboard-welcome">
@@ -36,6 +36,8 @@
                 results and academic progress.
             </p>
         </section>
+<section class="dashboard-panel"><label for="academicTerm">Academic term</label><select id="academicTerm"></select><p id="academicStatus" role="status"></p></section>
+
 
         <!-- Report Summary -->
         <section aria-labelledby="reportSummaryHeading">
@@ -55,7 +57,7 @@
                     </div>
                     <div class="stat-value">Not Available</div>
                     <div class="stat-description">
-                        Attendance report pending
+                        Loading data...
                     </div>
                 </article>
 
@@ -67,7 +69,7 @@
                     </div>
                     <div class="stat-value">Not Available</div>
                     <div class="stat-description">
-                        Examination results pending
+                        Loading data...
                     </div>
                 </article>
 
@@ -79,7 +81,7 @@
                     </div>
                     <div class="stat-value">Not Available</div>
                     <div class="stat-description">
-                        Subject evaluation data pending
+                        Loading data...
                     </div>
                 </article>
 
@@ -91,7 +93,7 @@
                     </div>
                     <div class="stat-value">Not Available</div>
                     <div class="stat-description">
-                        Performance analysis pending
+                        Loading data...
                     </div>
                 </article>
 
@@ -132,7 +134,7 @@
                     <div class="empty-state">
                         <p>
                             Examination performance data
-                            is not connected yet.
+                            when records are available.
                         </p>
                     </div>
                 </article>
@@ -146,7 +148,7 @@
                     <div class="empty-state">
                         <p>
                             Subject-wise result data
-                            will appear after integration.
+                            when records are available.
                         </p>
                     </div>
                 </article>
@@ -168,4 +170,5 @@
             </div>
         </section>
 
+<script src="${pageContext.request.contextPath}/assets/js/final-academic.js"></script>
 <%@ include file="../common/footer.jsp" %>

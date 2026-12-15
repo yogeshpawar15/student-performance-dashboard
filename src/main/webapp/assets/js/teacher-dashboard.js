@@ -6,8 +6,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.getElementById("teacherClassesStatus");
   const rows = document.getElementById("teacherClassesRows");
   const refresh = document.getElementById("teacherClassesRefresh");
+  const search = document.getElementById("classSearch");
+  function filterRows() {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+    for (const row of rows.rows) {
+      row.hidden = !Array.from(row.cells).some(cell => cell.textContent.toLowerCase().includes(query));
+      if (!row.hidden) visible++;
+    }
+    status.textContent = !rows.rows.length ? "No assigned classes yet." :
+      !visible ? "No matching assignments." :
+      (query ? visible + " of " : "") + rows.rows.length +
+      (rows.rows.length === 1 ? " assignment" : " assignments");
+  }
+  search.addEventListener("input", filterRows);
   async function load() {
-    refresh.disabled = true;
+    refresh.disabled = search.disabled = true;
     rows.replaceChildren();
     status.textContent = "Loading assigned classes...";
     try {
@@ -37,9 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         rows.append(row);
       }
-      status.textContent = data.length
-        ? `${data.length} assignment(s)`
-        : "No assigned classes yet.";
+      filterRows();
+      search.disabled = false;
     } catch (error) {
       status.textContent = error.message;
     } finally {
@@ -48,16 +61,4 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   refresh.addEventListener("click", load);
   load();
-});
-document.addEventListener("DOMContentLoaded", () => {
-  const table = document.getElementById("teacherClassesRows"),
-    q = document.createElement("input");
-  q.type = "search";
-  q.placeholder = "Search classes, subjects or terms";
-  q.setAttribute("aria-label", q.placeholder);
-  table.closest("table").before(q);
-  q.oninput = () => {
-    for (const tr of table.rows)
-      tr.hidden = !tr.textContent.toLowerCase().includes(q.value.toLowerCase());
-  };
 });
